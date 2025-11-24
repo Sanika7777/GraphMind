@@ -1,0 +1,72 @@
+{
+  "session_id": "session_abc123",
+  "query": "best pizza restaurants in New York",
+  "entities": [
+    {
+      "entity_id": "e1",
+      "text": "pizza restaurants",
+      "type": "BUSINESS_TYPE",
+      "confidence": 0.98,
+      "span": [5, 21],
+      "source": "spacy_ner",
+      "ambiguity": null
+    },
+    {
+      "entity_id": "e2",
+      "text": "New York",
+      "type": "LOCATION",
+      "confidence": 0.99,
+      "span": [25, 33],
+      "source": "spacy_ner",
+      "ambiguity": null
+    },
+    {
+      "entity_id": "e3",
+      "text": "best",
+      "type": "QUALITY_INDICATOR",
+      "confidence": 0.85,
+      "span": [0, 4],
+      "source": "llm_extraction",
+      "ambiguity": "subjective_quality"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "r1",
+      "subject": "e1",
+      "predicate": "LOCATED_IN",
+      "object": "e2",
+      "confidence": 0.95,
+      "source": "dependency_parsing"
+    }
+  ],
+  "intents": [
+    {
+      "intent": "recommend",
+      "confidence": 0.92,
+      "type": "primary"
+    },
+    {
+      "intent": "search",
+      "confidence": 0.88,
+      "type": "secondary"
+    }
+  ],
+  "constraints": {
+    "hard": [
+      {
+        "type": "location",
+        "value": "New York",
+        "entity_id": "e2"
+      }
+    ],
+    "soft": [
+      {
+        "type": "quality",
+        "value": "best",
+        "entity_id": "e3"
+      }
+    ],
+    "temporal": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "session_id": "session_abc123",
+  "mappings": [
+    {
+      "query_text": "pizza restaurants",
+      "canonical_id": "Q11707",
+      "canonical_form": "restaurant",
+      "type": "BUSINESS",
+      "source": "wikidata",
+      "confidence": 0.98,
+      "aliases": ["eatery", "dining establishment", "pizzeria"],
+      "ambiguity": null
+    },
+    {
+      "query_text": "New York",
+      "canonical_id": "Q60",
+      "canonical_form": "New York City",
+      "type": "CITY",
+      "source": "wikidata",
+      "confidence": 0.99,
+      "aliases": ["NYC", "New York City", "Manhattan"],
+      "ambiguity": null
+    },
+    {
+      "query_text": "best",
+      "canonical_id": null,
+      "canonical_form": "high_quality",
+      "type": "QUALITY_METRIC",
+      "source": "domain_ontology",
+      "confidence": 0.75,
+      "aliases": ["top rated", "highest quality", "excellent"],
+      "ambiguity": "subjective"
+    }
+  ],
+  "schema_info": {
+    "global_kg": ["wikidata"],
+    "domain_kg": ["yelp_business_ontology"],
+    "user_kg": ["user_preference_schema"]
+  }
+}

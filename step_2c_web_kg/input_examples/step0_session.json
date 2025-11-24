@@ -1,0 +1,41 @@
+{
+  "session_id": "session_abc123",
+  "timestamp": "2025-11-23T14:30:00Z",
+  "user": {
+    "user_id": "user_xyz789",
+    "locale": "en-US",
+    "timezone": "America/New_York"
+  },
+  "geo": {
+    "ip": "192.168.1.100",
+    "city": "New York",
+    "state": "New York",
+    "country": "US",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "accuracy": "city"
+  },
+  "device": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows"
+  },
+  "privacy": {
+    "consent_given": true,
+    "pii_detected": false,
+    "pii_masked": {},
+    "compliance_flags": ["GDPR", "CCPA"]
+  },
+  "language": {
+    "code": "en",
+    "script": "Latin",
+    "detected_confidence": 0.99,
+    "transliteration_applied": false
+  },
+  "query_normalized": {
+    "original": "best pizza restaurants in New York",
+    "canonical": "best pizza restaurants in New York",
+    "transformations": []
+  }
+}

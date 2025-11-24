@@ -1,0 +1,150 @@
+# Step 2C Configuration
+
+step_2c:
+  # Search Configuration
+  search:
+    max_results_per_query: 15
+    max_rounds: 2
+    timeout_seconds: 10
+    
+    # Search API credentials
+    apis:
+      google:
+        enabled: true
+        api_key: "YOUR_GOOGLE_API_KEY"
+        cx: "YOUR_CUSTOM_SEARCH_ENGINE_ID"
+      bing:
+        enabled: true
+        api_key: "YOUR_BING_API_KEY"
+      brave:
+        enabled: false
+        api_key: "YOUR_BRAVE_API_KEY"
+  
+  # Scoring Configuration
+  scoring:
+    weights:
+      authority: 0.25
+      recency: 0.20
+      semantic: 0.25
+      geo_proximity: 0.15
+      diversity: 0.15
+    
+    authority:
+      domain_whitelist:
+        - domain: ".edu"
+          score: 1.0
+        - domain: ".gov"
+          score: 0.95
+        - domain: "nytimes.com"
+          score: 0.90
+        - domain: "wikipedia.org"
+          score: 0.85
+      default_score: 0.5
+    
+    recency:
+      half_life_months: 12  # Exponential decay half-life
+    
+    semantic:
+      method: "hybrid"  # "bm25", "embedding", "hybrid"
+      bm25:
+        k1: 1.5
+        b: 0.75
+      embedding:
+        model: "sentence-transformers/all-MiniLM-L6-v2"
+        similarity: "cosine"
+    
+    geo_proximity:
+      enabled: true
+      max_distance_km: 50  # Beyond this, score is 0
+      decay_function: "inverse_square"
+    
+    diversity:
+      max_results_per_domain: 3
+      penalty_factor: 0.5
+  
+  # Download Configuration
+  download:
+    max_concurrent: 10
+    timeout_seconds: 30
+    max_retries: 3
+    requests_per_second_per_domain: 1.0
+    user_agent: "GraphMind-WebKG/1.0 (+https://yourproject.com/bot)"
+    respect_robots_txt: true
+  
+  # Chunking Configuration
+  chunking:
+    min_tokens: 500
+    max_tokens: 1000
+    overlap_tokens: 100
+    tokenizer: "gpt2"  # or "tiktoken", "spacy"
+  
+  # Extraction Configuration
+  extraction:
+    ner:
+      model: "en_core_web_trf"  # spaCy model
+      confidence_threshold: 0.7
+    
+    re:
+      method: "hybrid"  # "pretrained", "llm", "hybrid"
+      pretrained_model: "tacred"
+      llm:
+        enabled: true
+        model: "gpt-4o-mini"
+        api_key: "YOUR_OPENAI_API_KEY"
+        max_tokens: 500
+    
+    entity_types:
+      - PERSON
+      - ORG
+      - LOCATION
+      - PRODUCT
+      - CONCEPT
+      - METRIC
+      - DATE
+      - MONEY
+    
+    relation_types:
+      - LOCATED_IN
+      - PART_OF
+      - CAUSES
+      - INCREASES
+      - DECREASES
+      - TREATS
+      - REVIEWS
+      - SELLS
+      - EMPLOYS
+  
+  # Coverage Configuration
+  coverage:
+    threshold: 0.5  # Launch round 2 if coverage < 50%
+    entity_coverage_weight: 0.6
+    intent_coverage_weight: 0.4
+    
+    gap_query_generation:
+      max_gap_queries: 3
+      strategy: "entity_focused"  # "entity_focused", "intent_focused", "hybrid"
+  
+  # Graph Construction Configuration
+  graph:
+    entity_resolution:
+      method: "hybrid"  # "string", "embedding", "hybrid"
+      string_threshold: 0.85  # Levenshtein similarity
+      embedding_threshold: 0.90  # Cosine similarity
+    
+    edge_confidence_threshold: 0.6
+    max_nodes: 10000
+    max_edges: 50000
+  
+  # Output Configuration
+  output:
+    format: "pickle"  # "pickle", "json", "graphml"
+    directory: "data/graphs"
+    include_raw_passages: true
+    include_triples: true
+
+# Logging Configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/step_2c.log"
+  console: true

@@ -1,0 +1,76 @@
+{
+  "session_id": "session_abc123",
+  "original_query": "best pizza restaurants in New York",
+  "topic": "pizza_restaurants_nyc",
+  "search_queries": [
+    {
+      "query_id": "q1",
+      "query_text": "best pizza restaurants New York",
+      "query_type": "primary",
+      "expansion_source": "original",
+      "weight": 1.0,
+      "context_tags": []
+    },
+    {
+      "query_id": "q2",
+      "query_text": "best pizza restaurants New York menu prices",
+      "query_type": "domain_signal",
+      "expansion_source": "BM25",
+      "weight": 0.9,
+      "context_tags": ["menu", "pricing"]
+    },
+    {
+      "query_id": "q3",
+      "query_text": "top rated pizza Manhattan reviews 2025",
+      "query_type": "geo_modified",
+      "expansion_source": "e5_semantic",
+      "weight": 0.85,
+      "context_tags": ["reviews", "recency"]
+    },
+    {
+      "query_id": "q4",
+      "query_text": "authentic Neapolitan pizza NYC",
+      "query_type": "perspective",
+      "expansion_source": "graph_expansion",
+      "weight": 0.8,
+      "context_tags": ["style"]
+    },
+    {
+      "query_id": "q5",
+      "query_text": "pizza delivery near Times Square",
+      "query_type": "geo_modified",
+      "expansion_source": "session_geo",
+      "weight": 0.75,
+      "context_tags": ["delivery", "geo"]
+    },
+    {
+      "query_id": "q6",
+      "query_text": "best pizza restaurants Brooklyn recommendations",
+      "query_type": "geo_alternative",
+      "expansion_source": "geo_expansion",
+      "weight": 0.7,
+      "context_tags": ["geo"]
+    },
+    {
+      "query_id": "q7",
+      "query_text": "pizza restaurant hours Manhattan",
+      "query_type": "domain_signal",
+      "expansion_source": "user_history",
+      "weight": 0.65,
+      "context_tags": ["hours"]
+    },
+    {
+      "query_id": "q8",
+      "query_text": "New York pizza vs Chicago deep dish",
+      "query_type": "comparison",
+      "expansion_source": "perspective_toggle",
+      "weight": 0.6,
+      "context_tags": ["comparison"]
+    }
+  ],
+  "metadata": {
+    "total_queries": 8,
+    "expansion_methods": ["BM25", "e5_semantic", "graph_expansion", "session_geo"],
+    "diversity_score": 0.82
+  }
+}
